@@ -1,8 +1,8 @@
 // ProductList.jsx
-import { collection, deleteDoc, doc, getDocs } from 'firebase/firestore';
-import { useEffect, useState } from 'react';
-import { db } from '../firebaseConfig';
-import { useNavigate } from 'react-router-dom';
+import { collection, deleteDoc, doc, getDocs } from "firebase/firestore";
+import { useEffect, useState } from "react";
+import { db } from "../firebaseConfig";
+import { useNavigate } from "react-router-dom";
 
 const ProductList = () => {
   const navigate = useNavigate();
@@ -10,7 +10,7 @@ const ProductList = () => {
 
   useEffect(() => {
     const fetchProducts = async () => {
-      const productsCollection = collection(db, 'products');
+      const productsCollection = collection(db, "products");
       const productsSnapshot = await getDocs(productsCollection);
 
       // IMPORTANT: include Firestore doc id
@@ -26,14 +26,15 @@ const ProductList = () => {
   }, []);
 
   const deleteProduct = async (id) => {
-    if (!window.confirm('Are you sure you want to delete this product?')) return;
+    if (!window.confirm("Are you sure you want to delete this product?"))
+      return;
 
     try {
-      const productRef = doc(db, 'products', id);
+      const productRef = doc(db, "products", id);
       await deleteDoc(productRef);
       setProducts((prev) => prev.filter((p) => p.id !== id));
     } catch (error) {
-      console.error('Error deleting product: ', error);
+      console.error("Error deleting product: ", error);
     }
   };
 
@@ -43,13 +44,13 @@ const ProductList = () => {
   };
 
   return (
-    <div className='container'>
-      <div className='card'>
-        <div className='card-header'>
+    <div className="container">
+      <div className="card">
+        <div className="card-header">
           <h1>Product List</h1>
         </div>
-        <div className='card-body'>
-          <table className='table table-striped'>
+        <div className="card-body">
+          <table className="table table-striped">
             <thead>
               <tr>
                 <th>Id</th>
@@ -68,13 +69,13 @@ const ProductList = () => {
                   <td>{product.price}</td>
                   <td>
                     <button
-                      className='btn btn-primary btn-sm me-2'
+                      className="btn btn-primary btn-sm me-2"
                       onClick={() => editProduct(product.id)}
                     >
                       Edit
                     </button>
                     <button
-                      className='btn btn-danger btn-sm'
+                      className="btn btn-danger btn-sm"
                       onClick={() => deleteProduct(product.id)}
                     >
                       Delete
